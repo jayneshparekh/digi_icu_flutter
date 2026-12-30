@@ -1,4 +1,6 @@
 import 'package:digi_icu_flutter/core/theme/app_colors.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -56,6 +58,8 @@ import 'views/screens/discharge_request_screen.dart';
 import 'controllers/discharge_request_controller.dart';
 import 'views/screens/leader_dashboard_screen.dart';
 import 'controllers/leader_dashboard_controller.dart';
+import 'firebase_options.dart';
+import 'services/firebase_notification_service.dart';
 import 'services/storage_service.dart';
 
 void main() async {
@@ -64,6 +68,17 @@ void main() async {
   // Initialize StorageService singleton once at startup
   final storageService = await StorageService().init();
   Get.put<StorageService>(storageService, permanent: true);
+
+  // Initialize Firebase and push notification service
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+  final notificationService = FirebaseNotificationService();
+  Get.put<FirebaseNotificationService>(notificationService, permanent: true);
+  try {
+    await notificationService.init();
+  } catch (e) {
+    debugPrint('FirebaseNotificationService init failed: $e');
+  }
 
   // Force standard overlays to prevent immersive/full screen behavior
   SystemChrome.setEnabledSystemUIMode(

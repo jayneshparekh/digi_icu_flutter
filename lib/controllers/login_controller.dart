@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import '../core/constants/app_constants.dart';
 import '../models/response/users/login_response.dart';
 import '../services/api/api_client.dart';
+import '../services/firebase_notification_service.dart';
 import '../services/storage_service.dart';
 
 class LoginController extends GetxController {
@@ -49,9 +50,10 @@ class LoginController extends GetxController {
     isLoading.value = true;
 
     try {
+      final fcmToken = await _resolveFcmToken();
       final response = await apiClient.post(
         ApiEndpoints.signin,
-        data: {'email_id': input, 'password': pass, 'token': ''},
+        data: {'email_id': input, 'password': pass, 'token': fcmToken},
       );
 
       if (response.statusCode == 200 && response.data != null) {
@@ -147,6 +149,16 @@ class LoginController extends GetxController {
     } else {
       Get.offAllNamed('/doctor-dashboard');
     }
+  }
+
+  Future<String> _resolveFcmToken() async {
+    if (Get.isRegistered<FirebaseNotificationService>()) {
+      return FirebaseNotificationService.to.getOrFetchToken();
+    }
+    if (Get.isRegistered<StorageService>()) {
+      return StorageService.to.prefs.getString(AppConstants.prefFcmToken) ?? '';
+    }
+    return '';
   }
 
   void _showErrorSnackbar(String message) {

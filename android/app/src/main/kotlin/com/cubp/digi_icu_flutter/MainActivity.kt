@@ -1,4 +1,4 @@
-package com.example.digi_icu_flutter
+package com.cubp.digi_icu_flutter
 
 import io.flutter.embedding.android.FlutterActivity
 

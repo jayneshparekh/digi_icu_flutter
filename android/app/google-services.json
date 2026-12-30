@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "539228461028",
+    "project_id": "digiicu-32025",
+    "storage_bucket": "digiicu-32025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:539228461028:android:1e113adfb7b46ef67959f1",
+        "android_client_info": {
+          "package_name": "com.cubp.digi_icu_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-gLfvHGpVVx_f8cJ5iDD5kEdLmsJFddg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

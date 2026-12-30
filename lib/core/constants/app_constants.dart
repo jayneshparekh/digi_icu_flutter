@@ -51,4 +51,11 @@ class AppConstants {
 
   // Emergency constants
   static const String emergencyDoctorId = 'emergency.doc';
+
+  // Firebase & notification constants
+  static const String prefFcmToken = 'fcm_token';
+  static const String notificationChannelId = 'digi_icu_high_importance_channel';
+  static const String notificationChannelName = 'Digi ICU Notifications';
+  static const String notificationChannelDescription =
+      'High importance notifications for clinical updates and alerts.';
 }
